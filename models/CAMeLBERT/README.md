@@ -40,7 +40,7 @@ Arabic Hotel Reviews Sentiment Classification.
 
 ## Model Download
 
-[Download CAMeLBERT Fine-Tuned Model]([PUT_GOOGLE_DRIVE_LINK_HERE](https://drive.google.com/file/d/1T98U6ftBim253CUOT994nYC3bJTfi-I4/view?usp=drive_link))
+[Download CAMeLBERT Fine-Tuned Model]((https://drive.google.com/file/d/1T98U6ftBim253CUOT994nYC3bJTfi-I4/view?usp=drive_link))
 
 ## Files
 The downloaded ZIP file contains:
