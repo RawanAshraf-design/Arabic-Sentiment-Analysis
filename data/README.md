@@ -1,21 +1,17 @@
-# Dataset Information
+# Member 5: mBERT Fine-Tuning and Evaluation
 
-## Dataset
-HARD (Hotel Arabic Reviews Dataset)
+3-class sentiment analysis (Negative / Neutral / Positive) on the HARD Arabic hotel reviews dataset.
 
-## Download
-The dataset files are stored on Google Drive because of their large size.
+- Model: bert-base-multilingual-cased
+- Training data: stratified sample of 12,000 reviews, 2 epochs
+- MAX_LEN: 256, batch size: 16, learning rate: 2e-5
 
-[Download Dataset from Google Drive](https://drive.google.com/drive/folders/1-I8r60QF5HYLlteTnyR9t0s0hjYY8HS3?usp=sharing)
+| Split | Accuracy | Macro F1 |
+|---|---|---|
+| Validation | 88.02% | 81.95% |
+| Test | 87.98% | 82.10% |
 
-## Dataset Files
-- `HARD_train.csv`: 319,643 reviews
-- `HARD_validation.csv`: 39,955 reviews
-- `HARD_test(1).csv`: 39,956 reviews
+![Confusion matrix](mbert_confusion_matrix.png)
 
-## Main Columns
-- `cleaned_review`: Preprocessed Arabic review.
-- `sentiment`: Sentiment label (Positive, Neutral, Negative).
-
-## Instructions
-Download the three CSV files from the Google Drive link before running the project notebooks.
+## How to run
+Open the notebook in Google Colab with a T4 GPU, put HARD_train.csv, HARD_validation.csv and HARD_test.csv in Google Drive or upload them to Colab, then run the cells in order.
