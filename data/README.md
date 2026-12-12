@@ -11,7 +11,6 @@
 | Validation | 88.02% | 81.95% |
 | Test | 87.98% | 82.10% |
 
-![Confusion matrix](mbert_confusion_matrix.png)
 
-## How to run
-Open the notebook in Google Colab with a T4 GPU, put HARD_train.csv, HARD_validation.csv and HARD_test.csv in Google Drive or upload them to Colab, then run the cells in order.
+
+
