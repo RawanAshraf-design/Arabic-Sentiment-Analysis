@@ -1,0 +1,19 @@
+# Data Processing
+pandas
+numpy
+matplotlib
+seaborn
+
+# Machine Learning
+scikit-learn
+joblib
+
+# Deep Learning and Transformers
+torch
+transformers
+datasets
+accelerate
+sentencepiece
+
+# Evaluation
+evaluate
