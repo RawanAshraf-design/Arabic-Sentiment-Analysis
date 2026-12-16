@@ -1,0 +1,2 @@
+Model,Accuracy,Macro Precision,Macro Recall,Macro F1-score,Training Time (minutes),Inference Time (seconds),Parameters (M),Model Size (MB),Latency (ms/review),Throughput (reviews/s),Epochs,Effective Batch Size,Learning Rate,Max Length,Training Samples
+XLM-RoBERTa,0.8991140254279708,0.857858612843447,0.8401784651339548,0.8486557440701409,79.63310990730922,91.52929735183716,278.0,1060.7,13.0,645,1,16,2e-05,128,319643
