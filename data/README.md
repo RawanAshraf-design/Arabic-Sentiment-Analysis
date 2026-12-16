@@ -4,7 +4,7 @@ This folder contains the datasets used in the Arabic Sentiment Analysis project.
 
 The dataset is stored on Google Drive because of its large file size.
 
-**Google Drive Dataset:** [[https://drive.google.com/drive/folders/1-I8r60QF5HYLlteTnyR9t0s0hjYY8HS3?usp=sharing](https://drive.google.com/drive/folders/1-I8r60QF5HYLlteTnyR9t0s0hjYY8HS3?usp=sharing)]
+**Google Drive Dataset:** [Google Drive Dataset Folder](https://drive.google.com/drive/folders/1-I8r60QF5HYLlteTnyR9t0s0hjYY8HS3?usp=sharing)
 
 ## Dataset Files
 
