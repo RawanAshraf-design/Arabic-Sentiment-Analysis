@@ -1,0 +1,6 @@
+Metric,Score
+Accuracy,0.8933
+Precision,0.8909
+Recall,0.8933
+Weighted F1-score,0.8914
+Macro F1-score,0.84
