@@ -73,6 +73,7 @@ A confusion matrix was also generated in the notebook to visualize the model's c
 The fine-tuned CAMeLBERT model can be downloaded from Google Drive:
 
 [Download CAMeLBERT Model](https://drive.google.com/file/d/1T98U6ftBim253CUOT994nYC3bJTfi-I4/view?usp=sharing)
+
 The downloaded ZIP file contains:
 - Fine-tuned CAMeLBERT model
 - Tokenizer files
