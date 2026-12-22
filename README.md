@@ -58,3 +58,40 @@ The dataset contains 399,554 cleaned reviews divided into three sets:
 - Recall
 - Macro F1-score
 - Confusion Matrix
+## Results (test set)
+
+| Model | Accuracy | Macro Precision | Macro Recall | Macro F1 | Test reviews |
+|---|---|---|---|---|---|
+| XLM-RoBERTa | 89.91 | 85.79 | 84.02 | **84.87** | 39,956 |
+| MARBERTv2 | 89.14 | 84.91 | 83.27 | 84.05 | 5,000 |
+| CAMeLBERT | 89.33 | 84.35 | 83.60 | 83.86 | 39,955 |
+| AraBERT | 88.88 | 84.07 | 83.28 | 83.63 | 5,000 |
+| mBERT | 87.98 | 83.34 | 80.99 | 82.10 | 39,956 |
+| TF-IDF + Logistic Regression | 87.64 | 84.10 | 79.30 | 81.38 | 39,956 |
+
+AraBERT and MARBERTv2 were evaluated on a 5,000-review sample, so their scores are not strictly comparable.
+
+## Bonus features
+
+### How to run
+```bash
+pip install -r requirements-bonus.txt
+python api/download_camelbert.py
+uvicorn api.app:app --port 8000
+streamlit run frontend/streamlit_app.py   # second terminal
+```
+
+### FastAPI (http://127.0.0.1:8000/docs)
+![Swagger](docs/swagger.png)
+
+### Real-time client (http://127.0.0.1:8000/live)
+![Live](docs/live.png)
+
+### Streamlit front end
+![Streamlit](docs/streamlit.png)
+
+### Quantization (XLM-RoBERTa, 2,000 test reviews, CPU)
+| | Size (MB) | Latency (ms) | Accuracy | Macro F1 |
+|---|---|---|---|---|
+| Original FP32 | 1112 | 159.7 | 90.0% | 85.27% |
+| Dynamic INT8 | 856 | 65.6 | 90.4% | 86.08% |
