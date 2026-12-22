@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحليل المشاعر المباشر</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:640px;margin:2rem auto;padding:0 1rem}
+textarea,select{width:100%;box-sizing:border-box;font:inherit;padding:.6rem;margin:.4rem 0}
+#out{font-size:1.5rem;margin-top:1rem}
+.bar{height:10px;background:#2a7a6b;border-radius:5px}
+</style>
+<h1>تحليل المشاعر أثناء الكتابة</h1>
+<select id="model"></select>
+<textarea id="text" rows="5" placeholder="اكتب رأيك في الفندق..."></textarea>
+<div id="out" aria-live="polite"></div><div id="bars"></div>
+<script>
+const $ = id => document.getElementById(id);
+const names = {Negative:"سلبي", Neutral:"محايد", Positive:"إيجابي"};
+let timer, latest = 0;
+fetch("/health").then(r => r.json()).then(h => h.loaded.forEach(m => $("model").add(new Option(m))));
+async function run() {
+  const id = ++latest, text = $("text").value;
+  if (!text.trim()) { $("out").textContent = ""; $("bars").innerHTML = ""; return; }
+  try {
+    const r = await fetch("/predict", {method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({text, model: $("model").value})});
+    const d = await r.json();
+    if (id !== latest) return; // ignore stale answers
+    if (!r.ok) { $("out").textContent = typeof d.detail === "string" ? d.detail : "إدخال غير صالح"; $("bars").innerHTML = ""; return; }
+    $("out").textContent = `${names[d.label]} (${(d.confidence*100).toFixed(1)}%) - ${d.latency_ms} ms`;
+    $("bars").innerHTML = Object.entries(d.scores).map(([k,v]) =>
+      `<p>${names[k]} ${(v*100).toFixed(1)}%</p><div class="bar" style="width:${v*100}%"></div>`).join("");
+  } catch { $("out").textContent = "السيرفر غير متاح"; }
+}
+const later = () => { clearTimeout(timer); timer = setTimeout(run, 300); };
+$("text").oninput = later; $("model").onchange = later;
+</script></html>
