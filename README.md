@@ -94,4 +94,13 @@ streamlit run frontend/streamlit_app.py   # second terminal
 | | Size (MB) | Latency (ms) | Accuracy | Macro F1 |
 |---|---|---|---|---|
 | Original FP32 | 1112 | 159.7 | 90.0% | 85.27% |
-| Dynamic INT8 | 856 | 65.6 | 90.4% | 86.08% |
+| Dynamic INT8 | 856 | 65.6 | 90.4% | 86.08% |                                                                                                                      ## Performance graphs
+![Macro F1](docs/f1_comparison.png)
+![Confusion matrices](docs/confusion_matrices.png)
+![Quantization](docs/quantization.png)
+
+## Explainability (LIME, XLM-RoBERTa)
+![Top words per class](docs/lime_global_words.png)
+
+## Running the notebooks
+Upload the HARD CSV files to Google Colab or Google Drive (see the dataset link above), then run the notebooks in `notebooks/` cell by cell, starting with `01_Shared_Data_Preparation_Baseline.ipynb`. Model training needs a GPU runtime.
