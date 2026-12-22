@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+streamlit
+requests
+gdown
+torch
+transformers
+sentencepiece
+protobuf
+pandas
+scikit-learn
